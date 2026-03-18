@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title> Login </title>
+<link rel="stylesheet" href="{{ url_for('static', filename='index.css')}}">
+{%endblock%}
+
+{% block body %}
+<form action="{{url_for('home')}}" method="POST">
+    <div class="Login-form">
+         <div class="header">
+            <h1>Login</h1>
+         </div>
+
+         <div class="login-body">
+            <div class="email">
+                  <input name="email" type="email" value=""  placeholder="Enter email">
+            </div>
+
+
+            <div class="password">
+                <input  name="password" type="password" value="" placeholder="Enter Password" required>
+            </div>
+
+            <div class="confirm-password">
+                <input  name="confirm_password" type="password" value="" placeholder="Confirm Password" required>
+            </div>
+
+            <div class="Login">
+                <button> Login </button>
+            </div>
+         </div>
+
+         <div class="lower">
+            <p1>Don't have and account?<a href="{{url_for('sign_up')}}"> Sign Up Now</a></p1>
+         </div>
+
+    </div>
+    
+    {% with messages = get_flashed_messages(with_categories = True)%}
+      {% if messages %}
+       {% for cat, message in messages%}
+        {% if cat == 'Erro' %}
+          <div id="messageErro" style="background-color: red;"  class="mssg">
+              <p1>{{ message }}</p1>
+           </div>
+        {% endif %}
+       {% endfor %}
+    {% endif %}
+    {% endwith %}
+</form>
+
+<script>
+    const msg = document.getElementById('messageErro')
+
+    if (msg){
+        setTimeout(()=>{
+            msg.style.transition = 'opacity 0.5s';
+            msg.style.opacity = '0';
+
+            setTimeout(()=>{msg.style.display = 'none';},500
+
+            )
+        },3000)
+    }
+</script>
+
+{%endblock%}

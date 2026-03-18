@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title> Sign Up </title>
+<link rel="stylesheet" href="{{ url_for('static', filename='signup.css')}}">
+{%endblock%}
+
+{% block body %}
+<form action="{{url_for('sign_up')}}" method="POST">
+    <div class="Login-form">
+         <div class="header">
+            <h1>Sign Up</h1>
+         </div>
+
+         <div class="login-body">
+
+            <div class="username">
+                  <input name="username" type="text" value=""  placeholder="Enter Name" required>
+            </div>
+
+            <div class="email">
+                  <input name="email" type="email" value=""  placeholder="Enter email">
+            </div>
+
+
+            <div class="password">
+                <input  name="password" type="password" value="" placeholder="Enter Password" required>
+            </div>
+
+            <div class="confirm-password">
+                <input  name="confirm_password" type="password" value="" placeholder="Confirm Password" required>
+            </div>
+
+            <div class="signup">
+                <button type="submit"> Sign Up </button>
+            </div>
+         </div>
+
+         <div class="lower">
+            <p1>Already have an account?<a href="{{url_for('home')}}"> Login Now</a></p1>
+         </div>
+    </div>
+
+        </div>
+    
+    {% with messages = get_flashed_messages(with_categories = True)%}
+      {% if messages %}
+       {% for cat, message in messages%}
+        {% if cat == 'signuperro' %}
+          <div id="messageErro" style="background-color: red;"  class="mssg">
+              <p1>{{ message }}</p1>
+           </div>
+        {% endif %}
+       {% endfor %}
+    {% endif %}
+    {% endwith %}
+</form>
+
+<script>
+    const msg = document.getElementById('messageErro')
+
+    if (msg){
+        setTimeout(()=>{
+            msg.style.transition = 'opacity 0.5s';
+            msg.style.opacity = '0';
+
+            setTimeout(()=>{msg.style.display = 'none';},500
+
+            )
+        },3000)
+    }
+</script>
+</form>
+{%endblock%}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block head %}
+<title> Home </title>
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css')}}">
+{%endblock%}
+
+{% block body %}
+<form action="{{url_for('panel')}}" method="POST">
+    
+    
+    <div class="welcome">
+            <nav>
+                <div>
+                    <p>Welcome {{User_name}}</p>
+                </div>
+
+                <button><a style="color: white;" href="{{url_for('logout')}}" style="text-decoration: none;">Logout</a></button>
+
+            </nav>
+
+         {% with messages = get_flashed_messages(with_categories = True)%}
+          {% if messages %}
+           {% for cat, msg in messages%}
+            {% if cat == 'Task'%}
+               <div id="msg" style="background-color: rgba(94, 255, 0, 0.671);"  class="message">
+                  <p1>{{msg}}</p1>
+              </div>
+            {% elif cat == 'ErroTask'%}
+                <div id="msg"  style="background-color: rgba(255, 0, 0, 0.671);"  class="message">
+                  <p1>{{msg}}</p1>
+              </div>
+            {% endif %}
+           {% endfor %}
+          {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="Main-Container">
+        <div class="Header">
+          <h1>To Do List</h1>
+        </div>
+
+        <div class="mid-body">
+            <div class="enter-task-div">
+                <input type="text" name="task" value="" placeholder="Enter Task">
+                <button type="submit"> Add Task </button>
+            </div>
+
+            <div class="task-head">
+               <table>
+                   <thead>
+                    <tr>
+                     <th>No.</th>
+                     <th>Task Name</th>
+                     <th>Status</th>
+                     <th>Action</th>
+                   </tr>
+
+
+                   </thead>
+
+                    <tbody>
+                        {% for task in User_task %}
+                      <tr>
+                       <td>{{ task.Task_id  }}</td>
+                       <td>{{task.dec}}</td>
+                       <td>{{ task.status }}</td>
+                       <td class="action">
+                        <button><a href="/delete/{{task.Task_id}}">DELETE</a> </button>
+                        <button><a href="/update/{{task.Task_id}}">Finsihed</a></button>
+                         </td>
+                       </tr>
+                       {% endfor %}
+                    </tbody>
+               </table>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+<script>
+    const msg = document.getElementById('msg')
+
+    if (msg){
+        setTimeout(()=>{
+            msg.style.transition = 'opacity 0.5s';
+            msg.style.opacity = '0';
+
+            setTimeout(()=>{msg.style.display = 'none';},500
+
+            )
+        },3000)
+    }
+</script>
+{%endblock%}
